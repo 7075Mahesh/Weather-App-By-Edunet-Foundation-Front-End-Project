@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🌦️ Dynamic Weather Dashboard</h1>
+  </header>
+
+  <main>
+    <!-- Search Section -->
+    <section id="searchBar">
+      <input id="cityInput" type="text" placeholder="Enter city name..." />
+      <button id="searchBtn">Search</button>
+      <button id="locBtn">📍 Use My Location</button>
+      <p id="status"></p>
+    </section>
+
+    <!-- Current Weather -->
+    <section id="current" class="hidden card" aria-hidden="true">
+      <h2>Current Weather</h2>
+      <div class="curr-grid">
+        <div>
+          <h3 id="place"></h3>
+          <p id="localTime"></p>
+        </div>
+        <div class="temp">
+          <p id="temp"></p>
+          <p id="cond"></p>
+        </div>
+        <div class="extras">
+          <p>💨 Wind: <span id="wind"></span></p>
+          <p>💧 Humidity: <span id="hum"></span></p>
+          <p>🌡 Pressure: <span id="press"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forecast -->
+    <section id="forecast" class="hidden card" aria-hidden="true">
+      <h2>7-Day Forecast</h2>
+      <div id="forecastGrid" class="forecast-grid"></div>
+    </section>
+
+    <!-- Charts -->
+    <section id="charts" class="hidden card">
+      <h2>Weather Charts</h2>
+      <canvas id="tempChart" width="400" height="200"></canvas>
+      <canvas id="humChart" width="400" height="200"></canvas>
+    </section>
+  </main>
+
+  <footer>
+    <p>Powered by <a href="https://open-meteo.com" target="_blank">Gotukula MAhesh</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
